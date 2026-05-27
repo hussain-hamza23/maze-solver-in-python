@@ -1,30 +1,26 @@
+import sys
+
 from cell import Cell
 from graphics import Window
+from maze import Maze
 
 
 def main():
-    win = Window(800, 600)
+    num_rows = 3
+    num_cols = 4
+    margin = 50
+    screen_x = 800
+    screen_y = 600
+    cell_size_x = (screen_x - 2 * margin) // num_cols
+    cell_size_y = (screen_y - 2 * margin) // num_rows
+    sys.setrecursionlimit(10000)
+    win = Window(screen_x, screen_y)
 
-    c = Cell(win)
-    c.has_left_wall = False
-    c.draw(50, 50, 100, 100)
-
-    d = Cell(win)
-    d.has_right_wall = False
-    d.draw(125, 125, 200, 200)
-
-    e = Cell(win)
-    e.has_bottom_wall = False
-    e.draw(225, 225, 250, 250)
-
-    f = Cell(win)
-    f.has_top_wall = False
-    f.draw(300, 300, 500, 500)
-
-    c.draw_move(d)
-    d.draw_move(e, True)
-    e.draw_move(f)
-
+    maze = Maze(margin, margin, num_rows, num_cols, cell_size_x, cell_size_y, win, 10)
+    if not maze.solve():
+        print("No solution found")
+    else:
+        print("Solution found")
     win.wait_for_close()
 
 
